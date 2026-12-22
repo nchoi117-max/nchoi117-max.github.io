@@ -1,0 +1,902 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dingleberry Tree</title>
+
+<style>
+:root {
+  --ink: #24463b;
+  --muted: #6e887b;
+  --leaf: #4b9a68;
+  --berry: #8e55b7;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  color: var(--ink);
+  font-family: "Trebuchet MS", system-ui, sans-serif;
+  background: linear-gradient(180deg, #d9f1e6, #eaf5d8 52%, #f7f2d9);
+  overflow-x: hidden;
+}
+
+button { font: inherit; cursor: pointer; }
+
+.page {
+  width: min(1120px, calc(100% - 36px));
+  margin: auto;
+  padding: 25px 0 34px;
+}
+
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 18px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.brand-icon {
+  width: 45px;
+  height: 45px;
+  display: grid;
+  place-items: center;
+  border-radius: 15px;
+  background: #fffdf1;
+  font-size: 25px;
+}
+
+.brand h1 {
+  margin: 0;
+  font-size: clamp(21px, 3vw, 29px);
+  letter-spacing: -1.2px;
+}
+
+.brand p {
+  margin: 5px 0 0;
+  color: var(--muted);
+  font-size: 12px;
+  letter-spacing: 1.7px;
+  text-transform: uppercase;
+  font-weight: 800;
+}
+
+.top-stats {
+  display: flex;
+  gap: 9px;
+}
+
+.stat {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 10px 13px;
+  background: rgba(255,255,255,.72);
+  border-radius: 14px;
+  font-weight: 800;
+  font-size: 13px;
+}
+
+.stat span { font-size: 17px; }
+
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) minmax(275px, .8fr);
+  gap: 18px;
+}
+
+.scene-card, .side-card {
+  border: 1px solid rgba(57,107,78,.13);
+  border-radius: 27px;
+  box-shadow: 0 18px 55px rgba(42,84,59,.13);
+  overflow: hidden;
+}
+
+.scene-card {
+  position: relative;
+  min-height: 610px;
+  background: linear-gradient(180deg,#bfe6d9 0%,#dff0c7 63%,#9acb88 64%,#78b875 100%);
+}
+
+.scene-card:before, .scene-card:after {
+  content: "";
+  position: absolute;
+  border-radius: 50%;
+  background: rgba(255,255,255,.48);
+  filter: blur(1px);
+}
+
+.scene-card:before {
+  width: 120px;
+  height: 35px;
+  top: 74px;
+  left: 9%;
+  box-shadow: 25px 5px 0 -7px rgba(255,255,255,.48),
+  47px -4px 0 -9px rgba(255,255,255,.48);
+}
+
+.scene-card:after {
+  width: 92px;
+  height: 27px;
+  top: 142px;
+  right: 13%;
+}
+
+.scene-label {
+  position: absolute;
+  top: 23px;
+  left: 25px;
+  z-index: 2;
+}
+
+.eyebrow {
+  margin: 0 0 5px;
+  color: #477e65;
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: 1.9px;
+  text-transform: uppercase;
+}
+
+.scene-label h2 {
+  margin: 0;
+  font-size: 25px;
+}
+
+.level-pill {
+  position: absolute;
+  top: 23px;
+  right: 23px;
+  z-index: 3;
+  padding: 8px 12px;
+  border-radius: 999px;
+  color: #38694f;
+  background: rgba(255,255,255,.66);
+  font-size: 11px;
+  font-weight: 900;
+  text-transform: uppercase;
+}
+
+.sun {
+  position: absolute;
+  width: 88px;
+  height: 88px;
+  border-radius: 50%;
+  top: 80px;
+  right: 16%;
+  background: #ffe69c;
+  box-shadow: 0 0 0 13px rgba(255,230,156,.18),
+  0 0 60px rgba(255,230,156,.42);
+}
+
+.distant-hill {
+  position: absolute;
+  left: -12%;
+  right: -12%;
+  bottom: 105px;
+  height: 190px;
+  border-radius: 50% 50% 0 0;
+  background: #8bc58b;
+  transform: rotate(-3deg);
+}
+
+.distant-hill.back {
+  bottom: 128px;
+  left: 28%;
+  background: #a6d29a;
+  transform: rotate(4deg);
+  opacity: .9;
+}
+
+.ground {
+  position: absolute;
+  bottom: -75px;
+  left: -10%;
+  width: 120%;
+  height: 200px;
+  border-radius: 50% 50% 0 0;
+  background: linear-gradient(180deg,#70b66f,#4f9b61);
+}
+
+.ground:before {
+  content: "";
+  position: absolute;
+  top: 18px;
+  left: 22%;
+  width: 56%;
+  height: 22px;
+  border-radius: 50%;
+  background: rgba(36,102,62,.12);
+  filter: blur(10px);
+}
+
+.tree-wrap {
+  position: absolute;
+  z-index: 2;
+  left: 50%;
+  bottom: 108px;
+  transform: translateX(-50%);
+  width: min(66%,390px);
+  height: 390px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+.tree-wrap.bounce {
+  animation: bounce .48s ease;
+}
+
+@keyframes bounce {
+  0%,100% { transform: translateX(-50%) translateY(0); }
+  35% { transform: translateX(-50%) translateY(-12px); }
+  65% { transform: translateX(-50%) translateY(2px); }
+}
+
+#treeSvg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  filter: drop-shadow(0 10px 7px rgba(40,89,54,.13));
+}
+
+.tree-stage { display: none; }
+.tree-stage.active { display: block; }
+
+.leaf-sway {
+  transform-origin: 200px 290px;
+  animation: sway 4s ease-in-out infinite alternate;
+}
+
+@keyframes sway {
+  from { transform: rotate(-1.7deg); }
+  to { transform: rotate(1.7deg); }
+}
+
+.sparkle {
+  position: absolute;
+  z-index: 3;
+  font-size: 18px;
+  animation: float 3.8s ease-in-out infinite;
+}
+
+.sparkle.one { top: 42%; left: 21%; }
+.sparkle.two { top: 50%; right: 20%; }
+
+@keyframes float {
+  0%,100% { transform: translateY(0); opacity: .4; }
+  50% { transform: translateY(-15px); opacity: 1; }
+}
+
+.scene-bottom {
+  position: absolute;
+  bottom: 19px;
+  left: 25px;
+  right: 25px;
+  z-index: 4;
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  color: #255b3e;
+}
+
+.tree-name { font-size: 13px; font-weight: 900; }
+.tree-sub { margin-top: 3px; font-size: 11px; color: #36774f; }
+.save-note { font-size: 10px; color: #e9f7e6; }
+
+.side {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.side-card {
+  padding: 22px;
+  background: rgba(255,253,244,.92);
+}
+
+.side-card h3 { margin: 0; font-size: 18px; }
+
+.sub {
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.5;
+  margin: 6px 0 17px;
+}
+
+.progress-top {
+  display: flex;
+  justify-content: space-between;
+  margin: 18px 0 9px;
+  font-size: 12px;
+  font-weight: 900;
+}
+
+.progress-track {
+  height: 12px;
+  border-radius: 99px;
+  background: #e7eddf;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  width: 0%;
+  border-radius: 99px;
+  background: linear-gradient(90deg,#74c67b,#3c9b68);
+  transition: width .35s ease;
+}
+
+.next-hint {
+  color: #739080;
+  font-size: 11px;
+  margin-top: 9px;
+}
+
+.actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 9px;
+}
+
+.action {
+  border: 1px solid #e2eadb;
+  border-radius: 15px;
+  padding: 13px 10px;
+  text-align: left;
+  background: white;
+  color: var(--ink);
+  transition: transform .15s, box-shadow .15s;
+}
+
+.action:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 7px 15px rgba(48,107,68,.09);
+}
+
+.action:disabled { cursor: not-allowed; }
+
+.action .emoji {
+  display: block;
+  font-size: 22px;
+  margin-bottom: 7px;
+}
+
+.action strong {
+  display: block;
+  font-size: 12px;
+}
+
+.action small {
+  display: block;
+  margin-top: 4px;
+  color: #829589;
+  font-size: 10px;
+}
+
+.action.wide {
+  grid-column: 1/-1;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  background: #f4f0fb;
+  border-color: #e7dcf3;
+}
+
+.action.wide .emoji { margin: 0; }
+
+.message {
+  min-height: 46px;
+  padding: 12px 13px;
+  border-radius: 13px;
+  background: #f0f6e9;
+  color: #4c7858;
+  font-size: 12px;
+  line-height: 1.45;
+  margin-top: 13px;
+}
+
+.journal-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 11px 0;
+  border-top: 1px solid #edf0e8;
+  font-size: 12px;
+}
+
+.journal-row span:last-child {
+  color: #779080;
+  font-weight: 800;
+}
+
+.reset {
+  border: 0;
+  padding: 0;
+  background: none;
+  color: #8b9b90;
+  text-decoration: underline;
+  font-size: 10px;
+}
+
+.footer {
+  margin-top: 17px;
+  text-align: center;
+  color: #668574;
+  font-size: 11px;
+}
+
+@media (max-width:780px) {
+  .page { width: min(100% - 22px,560px); }
+  .topbar { align-items: flex-start; flex-direction: column; }
+  .top-stats { width: 100%; }
+  .stat { flex: 1; justify-content: center; }
+  .layout { grid-template-columns: 1fr; }
+  .scene-card { min-height: 500px; }
+  .tree-wrap {
+    width: min(78%,340px);
+    height: 330px;
+    bottom: 96px;
+  }
+}
+
+@media (max-width:390px) {
+  .scene-card { min-height:455px; }
+  .tree-wrap { height:285px; }
+  .side-card { padding:18px; }
+}
+</style>
+</head>
+
+<body>
+<div class="page">
+
+<header class="topbar">
+  <div class="brand">
+    <div class="brand-icon">🌱</div>
+    <div>
+      <h1>Dingleberry Tree</h1>
+      <p>A tiny tree. A big adventure.</p>
+    </div>
+  </div>
+
+  <div class="top-stats">
+    <div class="stat"><span>🫐</span><b id="berryCount">0</b> berries</div>
+    <div class="stat"><span>✨</span><b id="growthCount">0</b> growth</div>
+  </div>
+</header>
+
+<main class="layout">
+
+<section class="scene-card">
+  <div class="scene-label">
+    <p class="eyebrow">Your little garden</p>
+    <h2>Look how it's growing!</h2>
+  </div>
+
+  <div class="level-pill" id="levelPill">Stage 1 · Sprout</div>
+  <div class="sun"></div>
+  <div class="distant-hill back"></div>
+  <div class="distant-hill"></div>
+  <div class="ground"></div>
+
+  <span class="sparkle one">✦</span>
+  <span class="sparkle two">✧</span>
+
+  <div class="tree-wrap" id="treeWrap">
+
+  <svg id="treeSvg" viewBox="0 0 400 420">
+    <defs>
+      <linearGradient id="trunk" x1="0" x2="1">
+        <stop offset="0" stop-color="#805337"/>
+        <stop offset=".5" stop-color="#a9784d"/>
+        <stop offset="1" stop-color="#69452f"/>
+      </linearGradient>
+
+      <linearGradient id="leafA" x1="0" y1="0" x2="1" y2="1">
+        <stop stop-color="#8bd17d"/>
+        <stop offset="1" stop-color="#3a965b"/>
+      </linearGradient>
+
+      <linearGradient id="leafB" x1="0" y1="0" x2="1" y2="1">
+        <stop stop-color="#b5e58a"/>
+        <stop offset="1" stop-color="#5aaf69"/>
+      </linearGradient>
+    </defs>
+
+    <!-- Stage 1 -->
+    <g class="tree-stage active" id="stage0">
+      <path d="M199 384 Q194 335 202 295"
+        stroke="url(#trunk)" stroke-width="13"
+        fill="none" stroke-linecap="round"/>
+
+      <path d="M199 327 Q174 307 159 288 M202 315 Q226 297 239 279"
+        stroke="#8d6442" stroke-width="6"
+        fill="none" stroke-linecap="round"/>
+
+      <g class="leaf-sway">
+        <ellipse cx="155" cy="282" rx="25" ry="14"
+          transform="rotate(28 155 282)" fill="url(#leafB)"/>
+        <ellipse cx="244" cy="273" rx="27" ry="15"
+          transform="rotate(-30 244 273)" fill="url(#leafA)"/>
+        <ellipse cx="202" cy="269" rx="24" ry="34"
+          fill="#65b96b"/>
+        <path d="M202 291 Q203 271 202 247"
+          stroke="#398553" stroke-width="2" fill="none"/>
+      </g>
+    </g>
+
+    <!-- Stage 2 -->
+    <g class="tree-stage" id="stage1">
+      <path d="M200 386 Q190 325 202 220"
+        stroke="url(#trunk)" stroke-width="19"
+        fill="none" stroke-linecap="round"/>
+
+      <path d="M198 316 Q160 276 132 258 M200 295 Q245 254 273 227 M199 344 Q159 325 141 307"
+        stroke="#805638" stroke-width="8"
+        fill="none" stroke-linecap="round"/>
+
+      <g class="leaf-sway">
+        <ellipse cx="127" cy="249" rx="39" ry="24"
+          transform="rotate(23 127 249)" fill="url(#leafB)"/>
+        <ellipse cx="279" cy="220" rx="43" ry="27"
+          transform="rotate(-27 279 220)" fill="url(#leafA)"/>
+        <ellipse cx="202" cy="211" rx="43" ry="53"
+          fill="#5caf68"/>
+        <ellipse cx="162" cy="293" rx="36" ry="24"
+          fill="#70c477"/>
+        <ellipse cx="243" cy="278" rx="37" ry="23"
+          fill="#4ea762"/>
+        <path d="M202 243 Q202 211 202 177"
+          stroke="#398553" stroke-width="3" fill="none"/>
+      </g>
+    </g>
+
+    <!-- Stage 3 -->
+    <g class="tree-stage" id="stage2">
+      <path d="M200 388 Q188 320 201 174"
+        stroke="url(#trunk)" stroke-width="25"
+        fill="none" stroke-linecap="round"/>
+
+      <path d="M196 310 Q148 261 112 233 M200 282 Q257 230 292 198 M195 350 Q144 326 121 296 M202 329 Q259 297 285 267 M199 245 Q164 206 151 179"
+        stroke="#805638" stroke-width="10"
+        fill="none" stroke-linecap="round"/>
+
+      <g class="leaf-sway">
+        <circle cx="119" cy="224" r="52" fill="#59ad67"/>
+        <circle cx="282" cy="189" r="55" fill="#4b9e5c"/>
+        <circle cx="151" cy="172" r="53" fill="#75c975"/>
+        <circle cx="218" cy="158" r="67" fill="#64b96b"/>
+        <circle cx="238" cy="251" r="52" fill="#54a961"/>
+        <circle cx="154" cy="282" r="49" fill="#78c978"/>
+        <circle cx="201" cy="216" r="68" fill="url(#leafA)"/>
+        <path d="M202 227 Q202 179 203 121"
+          stroke="#398553" stroke-width="3" fill="none"/>
+      </g>
+    </g>
+
+    <!-- Stage 4 -->
+    <g class="tree-stage" id="stage3">
+      <path d="M200 392 Q185 302 202 126"
+        stroke="url(#trunk)" stroke-width="31"
+        fill="none" stroke-linecap="round"/>
+
+      <path d="M196 324 Q132 257 83 229 M199 289 Q274 219 323 190 M193 357 Q129 325 91 292 M204 345 Q274 294 316 261 M199 222 Q146 168 130 129 M205 207 Q254 147 274 104"
+        stroke="#805638" stroke-width="12"
+        fill="none" stroke-linecap="round"/>
+
+      <g class="leaf-sway">
+        <circle cx="91" cy="222" r="61" fill="#4b9d5b"/>
+        <circle cx="316" cy="183" r="64" fill="#469455"/>
+        <circle cx="132" cy="126" r="62" fill="#70c575"/>
+        <circle cx="274" cy="99" r="61" fill="#5caf65"/>
+        <circle cx="200" cy="116" r="77" fill="#61b66a"/>
+        <circle cx="148" cy="253" r="67" fill="#77c977"/>
+        <circle cx="261" cy="253" r="68" fill="#53a960"/>
+        <circle cx="204" cy="207" r="83" fill="url(#leafA)"/>
+        <circle cx="194" cy="147" r="43" fill="#8bd17d" opacity=".65"/>
+
+        <g fill="#8e55b7" stroke="#6f3f97" stroke-width="2">
+          <circle cx="111" cy="203" r="9"/>
+          <circle cx="145" cy="151" r="9"/>
+          <circle cx="188" cy="111" r="9"/>
+          <circle cx="242" cy="127" r="9"/>
+          <circle cx="293" cy="184" r="9"/>
+          <circle cx="258" cy="232" r="9"/>
+          <circle cx="178" cy="252" r="9"/>
+          <circle cx="219" cy="294" r="9"/>
+          <circle cx="139" cy="278" r="9"/>
+        </g>
+      </g>
+    </g>
+  </svg>
+
+  </div>
+
+  <div class="scene-bottom">
+    <div>
+      <div class="tree-name" id="treeStageName">Tiny Sprout</div>
+      <div class="tree-sub" id="treeStageDescription">
+        Every great tree starts somewhere.
+      </div>
+    </div>
+    <div class="save-note">Progress saves on this device ✓</div>
+  </div>
+</section>
+
+<aside class="side">
+
+<section class="side-card">
+  <h3>Help your tree grow</h3>
+  <p class="sub">
+    Give your sapling a little care. Every action adds growth points!
+  </p>
+
+  <div class="progress-top">
+    <span>Tree growth</span>
+    <span id="progressLabel">0 / 100</span>
+  </div>
+
+  <div class="progress-track" id="progressBar">
+    <div class="progress-fill" id="progressFill"></div>
+  </div>
+
+  <div class="next-hint" id="nextHint">
+    Next up: Young Sapling at 25 growth
+  </div>
+
+  <div style="height:17px"></div>
+
+  <div class="actions">
+    <button class="action" id="waterBtn">
+      <span class="emoji">💧</span>
+      <strong>Water it</strong>
+      <small>+10 growth</small>
+    </button>
+
+    <button class="action" id="sunBtn">
+      <span class="emoji">☀️</span>
+      <strong>Give sunlight</strong>
+      <small>+8 growth</small>
+    </button>
+
+    <button class="action wide" id="compostBtn">
+      <span class="emoji">🍂</span>
+      <span>
+        <strong>Add magic compost</strong>
+        <small>+15 growth · the good stuff</small>
+      </span>
+    </button>
+  </div>
+
+  <div class="message" id="message">
+    Your sapling is waiting for its first splash of water. 🌱
+  </div>
+</section>
+
+<section class="side-card">
+  <h3>Garden journal 📖</h3>
+  <p class="sub">A little record of your tree's journey.</p>
+
+  <div class="journal-row">
+    <span>🌱 Current stage</span>
+    <span id="journalStage">Sprout</span>
+  </div>
+
+  <div class="journal-row">
+    <span>🫐 Berries collected</span>
+    <span id="journalBerries">0</span>
+  </div>
+
+  <div class="journal-row">
+    <span>🌿 Care actions</span>
+    <span id="journalActions">0</span>
+  </div>
+
+  <div style="display:flex;justify-content:flex-end;margin-top:12px">
+    <button class="reset" id="resetBtn">Reset garden</button>
+  </div>
+</section>
+
+</aside>
+</main>
+
+<div class="footer">
+  Made for tiny gardeners with big imaginations 🍃
+</div>
+
+</div>
+
+<script>
+(() => {
+
+  const KEY = 'dingleberry-tree-prototype-v1';
+
+  const stages = [
+    {
+      name: 'Sprout',
+      title: 'Tiny Sprout',
+      description: 'Every great tree starts somewhere.',
+      at: 0
+    },
+    {
+      name: 'Young Sapling',
+      title: 'Growing Up!',
+      description: 'A few more leaves are popping out.',
+      at: 25
+    },
+    {
+      name: 'Leafy Tree',
+      title: 'Look at those leaves!',
+      description: 'Your tree is getting strong and leafy.',
+      at: 50
+    },
+    {
+      name: 'Dingleberry Tree',
+      title: 'The Dingleberry Tree!',
+      description: 'Purple berries! You did it!',
+      at: 75
+    }
+  ];
+
+  let state = {
+    growth: 0,
+    berries: 0,
+    actions: 0,
+    stage: 0
+  };
+
+  try {
+    const saved = JSON.parse(localStorage.getItem(KEY) || 'null');
+
+    if (saved && Number.isFinite(saved.growth)) {
+      state = { ...state, ...saved };
+    }
+  } catch (_) {}
+
+  const $ = id => document.getElementById(id);
+
+  const clamp = n => Math.max(0, Math.min(100, n));
+
+  function getStage(growth) {
+    if (growth >= 75) return 3;
+    if (growth >= 50) return 2;
+    if (growth >= 25) return 1;
+    return 0;
+  }
+
+  function render(message) {
+    state.growth = clamp(state.growth);
+    state.stage = getStage(state.growth);
+
+    const stage = stages[state.stage];
+
+    $('growthCount').textContent = state.growth;
+    $('berryCount').textContent = state.berries;
+
+    $('progressLabel').textContent = `${state.growth} / 100`;
+    $('progressFill').style.width = `${state.growth}%`;
+
+    $('progressBar').setAttribute(
+      'aria-valuenow',
+      state.growth
+    );
+
+    $('levelPill').textContent =
+      `Stage ${state.stage + 1} · ${stage.name}`;
+
+    $('treeStageName').textContent = stage.title;
+    $('treeStageDescription').textContent = stage.description;
+
+    $('journalStage').textContent = stage.name;
+    $('journalBerries').textContent = state.berries;
+    $('journalActions').textContent = state.actions;
+
+    document.querySelectorAll('.tree-stage').forEach((el, i) => {
+      el.classList.toggle('active', i === state.stage);
+    });
+
+    const next = stages[state.stage + 1];
+
+    $('nextHint').textContent = next
+      ? `Next up: ${next.name} at ${next.at} growth`
+      : 'Your tree is fully grown! You are a tree-growing legend.';
+
+    $('message').textContent = message ||
+      (state.growth >= 100
+        ? 'Your Dingleberry Tree is fully grown! Keep caring for your garden. 🫐'
+        : 'Your sapling is waiting for its next bit of care. 🌱');
+
+    ['waterBtn', 'sunBtn', 'compostBtn'].forEach(id => {
+      $(id).disabled = state.growth >= 100;
+      $(id).style.opacity = state.growth >= 100 ? '.55' : '1';
+    });
+
+    try {
+      localStorage.setItem(KEY, JSON.stringify(state));
+    } catch (_) {}
+  }
+
+  function care(amount, label) {
+    if (state.growth >= 100) return;
+
+    const oldStage = state.stage;
+
+    state.growth = clamp(state.growth + amount);
+    state.actions += 1;
+
+    let msg =
+      `${label} Nice! Your tree gained ${amount} growth. 🌿`;
+
+    if (getStage(state.growth) > oldStage) {
+      const newStage = stages[getStage(state.growth)];
+
+      msg =
+        `LEVEL UP! Your tree became a ${newStage.name.toLowerCase()}! ` +
+        `${newStage.at >= 75 ? '🫐' : '🎉'}`;
+    }
+
+    if (state.growth >= 75 && oldStage < 3) {
+      state.berries += 3;
+    }
+
+    if (state.growth === 100 && oldStage === 3) {
+      state.berries += 1;
+      msg = 'MAXIMUM GROWTH! Your Dingleberry Tree is complete! 🫐🌳';
+    }
+
+    render(msg);
+
+    const wrap = $('treeWrap');
+
+    wrap.classList.remove('bounce');
+    void wrap.offsetWidth;
+    wrap.classList.add('bounce');
+  }
+
+  $('waterBtn').addEventListener('click', () => {
+    care(10, 'Splash!');
+  });
+
+  $('sunBtn').addEventListener('click', () => {
+    care(8, 'Soak up those rays!');
+  });
+
+  $('compostBtn').addEventListener('click', () => {
+    care(15, 'Nutrient boost!');
+  });
+
+  $('resetBtn').addEventListener('click', () => {
+    if (!confirm('Start a brand-new garden? This resets your saved tree.')) {
+      return;
+    }
+
+    state = {
+      growth: 0,
+      berries: 0,
+      actions: 0,
+      stage: 0
+    };
+
+    render('A fresh little sapling! Your next adventure starts now. 🌱');
+  });
+
+  render();
+
+})();
+</script>
+
+</body>
+</html>
