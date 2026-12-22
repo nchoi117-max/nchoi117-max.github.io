@@ -4,896 +4,1477 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Dingleberry Tree</title>
+<title>Dingleberry Tree Clicker</title>
 
 <style>
-:root {
-  --ink: #24463b;
-  --muted: #6e887b;
-  --leaf: #4b9a68;
-  --berry: #8e55b7;
-}
-
 * { box-sizing: border-box; }
 
 body {
   margin: 0;
-  min-height: 100vh;
-  color: var(--ink);
-  font-family: "Trebuchet MS", system-ui, sans-serif;
-  background: linear-gradient(180deg, #d9f1e6, #eaf5d8 52%, #f7f2d9);
-  overflow-x: hidden;
+  font-family: "Trebuchet MS", Arial, sans-serif;
+  color: #294b3b;
+  background: linear-gradient(135deg,#e8f5df,#d6edda);
 }
 
 button { font: inherit; cursor: pointer; }
 
-.page {
-  width: min(1120px, calc(100% - 36px));
-  margin: auto;
-  padding: 25px 0 34px;
-}
-
-.topbar {
+header {
+  padding: 20px;
   display: flex;
-  align-items: center;
   justify-content: space-between;
-  gap: 16px;
-  margin-bottom: 18px;
-}
-
-.brand {
-  display: flex;
   align-items: center;
+  flex-wrap: wrap;
   gap: 12px;
 }
 
-.brand-icon {
-  width: 45px;
-  height: 45px;
-  display: grid;
-  place-items: center;
-  border-radius: 15px;
-  background: #fffdf1;
-  font-size: 25px;
-}
+h1 { margin: 0; font-size: 28px; }
+header p { margin: 5px 0; color: #72907c; font-size: 12px; }
 
-.brand h1 {
-  margin: 0;
-  font-size: clamp(21px, 3vw, 29px);
-  letter-spacing: -1.2px;
-}
-
-.brand p {
-  margin: 5px 0 0;
-  color: var(--muted);
-  font-size: 12px;
-  letter-spacing: 1.7px;
-  text-transform: uppercase;
-  font-weight: 800;
-}
-
-.top-stats {
+.stats {
   display: flex;
-  gap: 9px;
+  gap: 10px;
+  flex-wrap: wrap;
 }
 
 .stat {
-  display: flex;
-  align-items: center;
-  gap: 7px;
-  padding: 10px 13px;
-  background: rgba(255,255,255,.72);
-  border-radius: 14px;
-  font-weight: 800;
-  font-size: 13px;
+  padding: 12px 17px;
+  background: white;
+  border-radius: 15px;
+  box-shadow: 0 4px 12px #42634b18;
+  font-weight: bold;
 }
 
-.stat span { font-size: 17px; }
-
 .layout {
+  max-width: 1150px;
+  margin: auto;
+  padding: 10px 18px 35px;
   display: grid;
-  grid-template-columns: minmax(0, 1.55fr) minmax(275px, .8fr);
+  grid-template-columns: 1.3fr 1fr;
   gap: 18px;
 }
 
-.scene-card, .side-card {
-  border: 1px solid rgba(57,107,78,.13);
-  border-radius: 27px;
-  box-shadow: 0 18px 55px rgba(42,84,59,.13);
+.scene, .panel {
+  border-radius: 24px;
   overflow: hidden;
+  box-shadow: 0 10px 30px #45674c20;
 }
 
-.scene-card {
+.scene {
   position: relative;
   min-height: 610px;
-  background: linear-gradient(180deg,#bfe6d9 0%,#dff0c7 63%,#9acb88 64%,#78b875 100%);
+  background: linear-gradient(#bce9e2 0%,#e2f2ce 62%,#83c181 63%);
 }
 
-.scene-card:before, .scene-card:after {
-  content: "";
+.scene h2 {
   position: absolute;
-  border-radius: 50%;
-  background: rgba(255,255,255,.48);
-  filter: blur(1px);
-}
-
-.scene-card:before {
-  width: 120px;
-  height: 35px;
-  top: 74px;
-  left: 9%;
-  box-shadow: 25px 5px 0 -7px rgba(255,255,255,.48),
-  47px -4px 0 -9px rgba(255,255,255,.48);
-}
-
-.scene-card:after {
-  width: 92px;
-  height: 27px;
-  top: 142px;
-  right: 13%;
-}
-
-.scene-label {
-  position: absolute;
-  top: 23px;
-  left: 25px;
-  z-index: 2;
-}
-
-.eyebrow {
-  margin: 0 0 5px;
-  color: #477e65;
-  font-size: 11px;
-  font-weight: 900;
-  letter-spacing: 1.9px;
-  text-transform: uppercase;
-}
-
-.scene-label h2 {
-  margin: 0;
-  font-size: 25px;
-}
-
-.level-pill {
-  position: absolute;
-  top: 23px;
-  right: 23px;
+  top: 17px;
+  left: 22px;
   z-index: 3;
-  padding: 8px 12px;
-  border-radius: 999px;
-  color: #38694f;
-  background: rgba(255,255,255,.66);
-  font-size: 11px;
-  font-weight: 900;
-  text-transform: uppercase;
+  font-size: 22px;
 }
 
 .sun {
   position: absolute;
-  width: 88px;
-  height: 88px;
+  top: 85px;
+  right: 15%;
+  width: 75px;
+  height: 75px;
   border-radius: 50%;
-  top: 80px;
-  right: 16%;
-  background: #ffe69c;
-  box-shadow: 0 0 0 13px rgba(255,230,156,.18),
-  0 0 60px rgba(255,230,156,.42);
+  background: #ffe5a0;
+  box-shadow: 0 0 40px #ffe5a0;
 }
 
-.distant-hill {
+.hill {
   position: absolute;
-  left: -12%;
-  right: -12%;
-  bottom: 105px;
-  height: 190px;
+  bottom: 75px;
+  left: -10%;
+  width: 120%;
+  height: 180px;
   border-radius: 50% 50% 0 0;
-  background: #8bc58b;
-  transform: rotate(-3deg);
-}
-
-.distant-hill.back {
-  bottom: 128px;
-  left: 28%;
-  background: #a6d29a;
-  transform: rotate(4deg);
-  opacity: .9;
+  background: #95ce8c;
 }
 
 .ground {
   position: absolute;
-  bottom: -75px;
+  bottom: -80px;
   left: -10%;
   width: 120%;
-  height: 200px;
+  height: 180px;
   border-radius: 50% 50% 0 0;
-  background: linear-gradient(180deg,#70b66f,#4f9b61);
+  background: #5ba96d;
 }
 
-.ground:before {
-  content: "";
+.tree {
   position: absolute;
-  top: 18px;
-  left: 22%;
-  width: 56%;
-  height: 22px;
-  border-radius: 50%;
-  background: rgba(36,102,62,.12);
-  filter: blur(10px);
-}
-
-.tree-wrap {
-  position: absolute;
-  z-index: 2;
+  bottom: 95px;
   left: 50%;
-  bottom: 108px;
   transform: translateX(-50%);
-  width: min(66%,390px);
-  height: 390px;
-  display: flex;
-  align-items: flex-end;
-  justify-content: center;
+  width: min(85%,390px);
+  height: 420px;
+  background: transparent;
+  border: none;
+  filter: drop-shadow(0 9px 7px #285d3830);
+  transition: transform .12s;
 }
 
-.tree-wrap.bounce {
-  animation: bounce .48s ease;
+.tree:active {
+  transform: translateX(-50%) scale(.96);
 }
 
-@keyframes bounce {
-  0%,100% { transform: translateX(-50%) translateY(0); }
-  35% { transform: translateX(-50%) translateY(-12px); }
-  65% { transform: translateX(-50%) translateY(2px); }
-}
-
-#treeSvg {
-  width: 100%;
-  height: 100%;
-  overflow: visible;
-  filter: drop-shadow(0 10px 7px rgba(40,89,54,.13));
-}
+.tree svg { width: 100%; height: 100%; }
 
 .tree-stage { display: none; }
 .tree-stage.active { display: block; }
 
-.leaf-sway {
-  transform-origin: 200px 290px;
-  animation: sway 4s ease-in-out infinite alternate;
+.leaves {
+  animation: sway 3s ease-in-out infinite alternate;
+  transform-origin: 200px 300px;
 }
 
 @keyframes sway {
-  from { transform: rotate(-1.7deg); }
-  to { transform: rotate(1.7deg); }
+  from { transform: rotate(-2deg); }
+  to { transform: rotate(2deg); }
 }
 
-.sparkle {
+.tree-label {
   position: absolute;
-  z-index: 3;
-  font-size: 18px;
-  animation: float 3.8s ease-in-out infinite;
+  left: 20px;
+  bottom: 18px;
+  color: #25583b;
+  font-weight: bold;
 }
 
-.sparkle.one { top: 42%; left: 21%; }
-.sparkle.two { top: 50%; right: 20%; }
-
-@keyframes float {
-  0%,100% { transform: translateY(0); opacity: .4; }
-  50% { transform: translateY(-15px); opacity: 1; }
+.tree-label small {
+  display: block;
+  margin-top: 5px;
+  color: #e9ffe8;
 }
 
-.scene-bottom {
+.float {
   position: absolute;
-  bottom: 19px;
-  left: 25px;
-  right: 25px;
-  z-index: 4;
-  display: flex;
-  justify-content: space-between;
-  align-items: end;
-  color: #255b3e;
+  pointer-events: none;
+  color: white;
+  font-weight: bold;
+  font-size: 22px;
+  text-shadow: 0 2px 5px #285c3d;
+  animation: rise .9s forwards;
+  z-index: 5;
 }
 
-.tree-name { font-size: 13px; font-weight: 900; }
-.tree-sub { margin-top: 3px; font-size: 11px; color: #36774f; }
-.save-note { font-size: 10px; color: #e9f7e6; }
+@keyframes rise {
+  to { transform: translateY(-65px); opacity: 0; }
+}
 
 .side {
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: 15px;
 }
 
-.side-card {
-  padding: 22px;
-  background: rgba(255,253,244,.92);
+.panel {
+  background: #fffef8;
+  padding: 19px;
 }
 
-.side-card h3 { margin: 0; font-size: 18px; }
+.panel h3 { margin: 0 0 8px; }
 
-.sub {
-  color: var(--muted);
+.muted {
   font-size: 12px;
+  color: #819587;
   line-height: 1.5;
-  margin: 6px 0 17px;
 }
 
-.progress-top {
-  display: flex;
-  justify-content: space-between;
-  margin: 18px 0 9px;
-  font-size: 12px;
-  font-weight: 900;
-}
-
-.progress-track {
-  height: 12px;
-  border-radius: 99px;
-  background: #e7eddf;
-  overflow: hidden;
-}
-
-.progress-fill {
-  height: 100%;
-  width: 0%;
-  border-radius: 99px;
-  background: linear-gradient(90deg,#74c67b,#3c9b68);
-  transition: width .35s ease;
-}
-
-.next-hint {
-  color: #739080;
-  font-size: 11px;
-  margin-top: 9px;
-}
-
-.actions {
+.power-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 9px;
+  margin: 15px 0;
 }
 
-.action {
-  border: 1px solid #e2eadb;
-  border-radius: 15px;
-  padding: 13px 10px;
-  text-align: left;
-  background: white;
-  color: var(--ink);
-  transition: transform .15s, box-shadow .15s;
-}
-
-.action:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 7px 15px rgba(48,107,68,.09);
-}
-
-.action:disabled { cursor: not-allowed; }
-
-.action .emoji {
-  display: block;
-  font-size: 22px;
-  margin-bottom: 7px;
-}
-
-.action strong {
-  display: block;
-  font-size: 12px;
-}
-
-.action small {
-  display: block;
-  margin-top: 4px;
-  color: #829589;
-  font-size: 10px;
-}
-
-.action.wide {
-  grid-column: 1/-1;
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  padding: 12px 14px;
-  background: #f4f0fb;
-  border-color: #e7dcf3;
-}
-
-.action.wide .emoji { margin: 0; }
-
-.message {
-  min-height: 46px;
-  padding: 12px 13px;
+.power {
+  padding: 12px;
+  border: 1px solid #e5ebdf;
   border-radius: 13px;
-  background: #f0f6e9;
-  color: #4c7858;
-  font-size: 12px;
-  line-height: 1.45;
-  margin-top: 13px;
+  background: white;
 }
 
-.journal-row {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 11px 0;
-  border-top: 1px solid #edf0e8;
-  font-size: 12px;
-}
-
-.journal-row span:last-child {
-  color: #779080;
-  font-weight: 800;
-}
-
-.reset {
-  border: 0;
-  padding: 0;
-  background: none;
-  color: #8b9b90;
-  text-decoration: underline;
+.power small {
+  display: block;
   font-size: 10px;
+  color: #829487;
+  text-transform: uppercase;
+  font-weight: bold;
 }
 
-.footer {
-  margin-top: 17px;
+.power strong {
+  display: block;
+  margin-top: 5px;
+  font-size: 18px;
+}
+
+.click-button {
+  width: 100%;
+  padding: 17px;
+  border: none;
+  border-radius: 15px;
+  background: linear-gradient(120deg,#57b77a,#318554);
+  color: white;
+  font-size: 16px;
+  font-weight: bold;
+  box-shadow: 0 5px 0 #246c46;
+}
+
+.click-button:active {
+  transform: translateY(4px);
+  box-shadow: 0 1px 0 #246c46;
+}
+
+.sound-button {
+  border: 1px solid #dfe9dc;
+  border-radius: 10px;
+  padding: 8px 12px;
+  background: white;
+  color: #426b50;
+  font-size: 11px;
+  font-weight: bold;
+}
+
+.tabs {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 6px;
+  margin: 13px 0;
+}
+
+.tab {
+  padding: 10px 4px;
+  border: 1px solid #e4eadf;
+  border-radius: 10px;
+  background: #f5f8f0;
+  color: #66806d;
+  font-size: 11px;
+  font-weight: bold;
+}
+
+.tab.active {
+  background: #dff1df;
+  color: #286c45;
+  border-color: #b6d9b8;
+}
+
+.shop-item {
+  display: grid;
+  grid-template-columns: 42px 1fr auto;
+  align-items: center;
+  gap: 9px;
+  margin-top: 9px;
+  padding: 10px;
+  border: 1px solid #e8eee4;
+  border-radius: 13px;
+  background: white;
+}
+
+.item-icon {
+  width: 40px;
+  height: 40px;
+  background: #eef6e9;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  font-size: 23px;
+}
+
+.item-name { font-size: 12px; font-weight: bold; }
+.item-desc { font-size: 10px; color: #819487; margin-top: 4px; }
+.owned { font-size: 10px; color: #479665; margin-top: 4px; }
+
+.buy {
+  border: none;
+  border-radius: 9px;
+  background: #4b9964;
+  color: white;
+  padding: 9px;
+  min-width: 72px;
+  font-size: 10px;
+  font-weight: bold;
+}
+
+.buy:disabled {
+  background: #e7ece5;
+  color: #9ba99b;
+  cursor: not-allowed;
+}
+
+.buy small {
+  display: block;
+  margin-top: 3px;
+}
+
+.collection {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-top: 12px;
+}
+
+.pet-chip {
+  padding: 8px 11px;
+  border-radius: 20px;
+  background: #edf6e9;
+  font-size: 11px;
+  font-weight: bold;
+}
+
+.empty {
+  padding: 15px;
+  background: #f6f8f2;
+  border-radius: 12px;
+  color: #829487;
+  font-size: 12px;
   text-align: center;
-  color: #668574;
+  width: 100%;
+}
+
+#encounter {
+  display: none;
+  position: absolute;
+  z-index: 10;
+  width: min(88%,350px);
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%,-50%);
+  padding: 20px;
+  border-radius: 22px;
+  background: #fffdf2;
+  border: 2px solid #e8dba7;
+  box-shadow: 0 10px 60px #284c3e77;
+  text-align: center;
+}
+
+#encounter.show { display: block; }
+
+.animal {
+  font-size: 65px;
+  margin: 8px;
+}
+
+#encounter h3 { margin: 5px; }
+#encounter p { font-size: 12px; color: #788b7b; }
+
+.bar {
+  height: 12px;
+  background: #e9ecdf;
+  border-radius: 20px;
+  overflow: hidden;
+  margin: 12px 0;
+}
+
+.bar div {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg,#edbd56,#80bd75);
+}
+
+.catch-button {
+  width: 100%;
+  padding: 13px;
+  border: none;
+  border-radius: 12px;
+  background: #8c5db0;
+  color: white;
+  font-weight: bold;
+}
+
+#toast {
+  position: fixed;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #234b38;
+  color: white;
+  border-radius: 12px;
+  padding: 12px 18px;
+  font-size: 12px;
+  font-weight: bold;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .2s;
+  z-index: 20;
+}
+
+#toast.show { opacity: 1; }
+
+footer {
+  text-align: center;
+  padding: 20px;
+  color: #779082;
   font-size: 11px;
 }
 
-@media (max-width:780px) {
-  .page { width: min(100% - 22px,560px); }
-  .topbar { align-items: flex-start; flex-direction: column; }
-  .top-stats { width: 100%; }
-  .stat { flex: 1; justify-content: center; }
+@media(max-width:750px) {
   .layout { grid-template-columns: 1fr; }
-  .scene-card { min-height: 500px; }
-  .tree-wrap {
-    width: min(78%,340px);
-    height: 330px;
-    bottom: 96px;
-  }
-}
-
-@media (max-width:390px) {
-  .scene-card { min-height:455px; }
-  .tree-wrap { height:285px; }
-  .side-card { padding:18px; }
+  .scene { min-height: 520px; }
+  .tree { height: 340px; }
 }
 </style>
 </head>
 
 <body>
-<div class="page">
 
-<header class="topbar">
-  <div class="brand">
-    <div class="brand-icon">🌱</div>
-    <div>
-      <h1>Dingleberry Tree</h1>
-      <p>A tiny tree. A big adventure.</p>
-    </div>
+<header>
+  <div>
+    <h1>🌳 Dingleberry Tree</h1>
+    <p>CLICK. COLLECT. GROW. REPEAT.</p>
   </div>
 
-  <div class="top-stats">
-    <div class="stat"><span>🫐</span><b id="berryCount">0</b> berries</div>
-    <div class="stat"><span>✨</span><b id="growthCount">0</b> growth</div>
+  <div class="stats">
+    <div class="stat">🫐 <span id="berries">0</span> Dingleberries</div>
+    <div class="stat">👆 <span id="clicks">0</span> Clicks</div>
   </div>
+
+  <button class="sound-button" id="soundToggle">🔊 Sound ON</button>
 </header>
 
 <main class="layout">
 
-<section class="scene-card">
-  <div class="scene-label">
-    <p class="eyebrow">Your little garden</p>
-    <h2>Look how it's growing!</h2>
-  </div>
-
-  <div class="level-pill" id="levelPill">Stage 1 · Sprout</div>
+<section class="scene" id="scene">
+  <h2>Your Garden 🌱</h2>
   <div class="sun"></div>
-  <div class="distant-hill back"></div>
-  <div class="distant-hill"></div>
+  <div class="hill"></div>
   <div class="ground"></div>
 
-  <span class="sparkle one">✦</span>
-  <span class="sparkle two">✧</span>
+  <button class="tree" id="treeButton" aria-label="Click the tree for Dingleberries">
+    <svg viewBox="0 0 400 420">
+      <defs>
+        <linearGradient id="trunk" x1="0" x2="1">
+          <stop stop-color="#70482e"/>
+          <stop offset=".5" stop-color="#a8784c"/>
+          <stop offset="1" stop-color="#67422b"/>
+        </linearGradient>
+        <linearGradient id="leaves" x1="0" y1="0" x2="1" y2="1">
+          <stop stop-color="#a0dc7e"/>
+          <stop offset="1" stop-color="#328b53"/>
+        </linearGradient>
+      </defs>
 
-  <div class="tree-wrap" id="treeWrap">
-
-  <svg id="treeSvg" viewBox="0 0 400 420">
-    <defs>
-      <linearGradient id="trunk" x1="0" x2="1">
-        <stop offset="0" stop-color="#805337"/>
-        <stop offset=".5" stop-color="#a9784d"/>
-        <stop offset="1" stop-color="#69452f"/>
-      </linearGradient>
-
-      <linearGradient id="leafA" x1="0" y1="0" x2="1" y2="1">
-        <stop stop-color="#8bd17d"/>
-        <stop offset="1" stop-color="#3a965b"/>
-      </linearGradient>
-
-      <linearGradient id="leafB" x1="0" y1="0" x2="1" y2="1">
-        <stop stop-color="#b5e58a"/>
-        <stop offset="1" stop-color="#5aaf69"/>
-      </linearGradient>
-    </defs>
-
-    <!-- Stage 1 -->
-    <g class="tree-stage active" id="stage0">
-      <path d="M199 384 Q194 335 202 295"
-        stroke="url(#trunk)" stroke-width="13"
-        fill="none" stroke-linecap="round"/>
-
-      <path d="M199 327 Q174 307 159 288 M202 315 Q226 297 239 279"
-        stroke="#8d6442" stroke-width="6"
-        fill="none" stroke-linecap="round"/>
-
-      <g class="leaf-sway">
-        <ellipse cx="155" cy="282" rx="25" ry="14"
-          transform="rotate(28 155 282)" fill="url(#leafB)"/>
-        <ellipse cx="244" cy="273" rx="27" ry="15"
-          transform="rotate(-30 244 273)" fill="url(#leafA)"/>
-        <ellipse cx="202" cy="269" rx="24" ry="34"
-          fill="#65b96b"/>
-        <path d="M202 291 Q203 271 202 247"
-          stroke="#398553" stroke-width="2" fill="none"/>
-      </g>
-    </g>
-
-    <!-- Stage 2 -->
-    <g class="tree-stage" id="stage1">
-      <path d="M200 386 Q190 325 202 220"
-        stroke="url(#trunk)" stroke-width="19"
-        fill="none" stroke-linecap="round"/>
-
-      <path d="M198 316 Q160 276 132 258 M200 295 Q245 254 273 227 M199 344 Q159 325 141 307"
-        stroke="#805638" stroke-width="8"
-        fill="none" stroke-linecap="round"/>
-
-      <g class="leaf-sway">
-        <ellipse cx="127" cy="249" rx="39" ry="24"
-          transform="rotate(23 127 249)" fill="url(#leafB)"/>
-        <ellipse cx="279" cy="220" rx="43" ry="27"
-          transform="rotate(-27 279 220)" fill="url(#leafA)"/>
-        <ellipse cx="202" cy="211" rx="43" ry="53"
-          fill="#5caf68"/>
-        <ellipse cx="162" cy="293" rx="36" ry="24"
-          fill="#70c477"/>
-        <ellipse cx="243" cy="278" rx="37" ry="23"
-          fill="#4ea762"/>
-        <path d="M202 243 Q202 211 202 177"
-          stroke="#398553" stroke-width="3" fill="none"/>
-      </g>
-    </g>
-
-    <!-- Stage 3 -->
-    <g class="tree-stage" id="stage2">
-      <path d="M200 388 Q188 320 201 174"
-        stroke="url(#trunk)" stroke-width="25"
-        fill="none" stroke-linecap="round"/>
-
-      <path d="M196 310 Q148 261 112 233 M200 282 Q257 230 292 198 M195 350 Q144 326 121 296 M202 329 Q259 297 285 267 M199 245 Q164 206 151 179"
-        stroke="#805638" stroke-width="10"
-        fill="none" stroke-linecap="round"/>
-
-      <g class="leaf-sway">
-        <circle cx="119" cy="224" r="52" fill="#59ad67"/>
-        <circle cx="282" cy="189" r="55" fill="#4b9e5c"/>
-        <circle cx="151" cy="172" r="53" fill="#75c975"/>
-        <circle cx="218" cy="158" r="67" fill="#64b96b"/>
-        <circle cx="238" cy="251" r="52" fill="#54a961"/>
-        <circle cx="154" cy="282" r="49" fill="#78c978"/>
-        <circle cx="201" cy="216" r="68" fill="url(#leafA)"/>
-        <path d="M202 227 Q202 179 203 121"
-          stroke="#398553" stroke-width="3" fill="none"/>
-      </g>
-    </g>
-
-    <!-- Stage 4 -->
-    <g class="tree-stage" id="stage3">
-      <path d="M200 392 Q185 302 202 126"
-        stroke="url(#trunk)" stroke-width="31"
-        fill="none" stroke-linecap="round"/>
-
-      <path d="M196 324 Q132 257 83 229 M199 289 Q274 219 323 190 M193 357 Q129 325 91 292 M204 345 Q274 294 316 261 M199 222 Q146 168 130 129 M205 207 Q254 147 274 104"
-        stroke="#805638" stroke-width="12"
-        fill="none" stroke-linecap="round"/>
-
-      <g class="leaf-sway">
-        <circle cx="91" cy="222" r="61" fill="#4b9d5b"/>
-        <circle cx="316" cy="183" r="64" fill="#469455"/>
-        <circle cx="132" cy="126" r="62" fill="#70c575"/>
-        <circle cx="274" cy="99" r="61" fill="#5caf65"/>
-        <circle cx="200" cy="116" r="77" fill="#61b66a"/>
-        <circle cx="148" cy="253" r="67" fill="#77c977"/>
-        <circle cx="261" cy="253" r="68" fill="#53a960"/>
-        <circle cx="204" cy="207" r="83" fill="url(#leafA)"/>
-        <circle cx="194" cy="147" r="43" fill="#8bd17d" opacity=".65"/>
-
-        <g fill="#8e55b7" stroke="#6f3f97" stroke-width="2">
-          <circle cx="111" cy="203" r="9"/>
-          <circle cx="145" cy="151" r="9"/>
-          <circle cx="188" cy="111" r="9"/>
-          <circle cx="242" cy="127" r="9"/>
-          <circle cx="293" cy="184" r="9"/>
-          <circle cx="258" cy="232" r="9"/>
-          <circle cx="178" cy="252" r="9"/>
-          <circle cx="219" cy="294" r="9"/>
-          <circle cx="139" cy="278" r="9"/>
+      <!-- Sprout -->
+      <g class="tree-stage active">
+        <path d="M200 390 Q197 330 200 290"
+          stroke="url(#trunk)" stroke-width="13" fill="none" stroke-linecap="round"/>
+        <path d="M201 313 Q161 289 150 267 M199 310 Q234 280 245 261"
+          stroke="#8a6241" stroke-width="6" fill="none" stroke-linecap="round"/>
+        <g class="leaves">
+          <ellipse cx="151" cy="265" rx="25" ry="14" fill="#75c77b" transform="rotate(25 151 265)"/>
+          <ellipse cx="246" cy="260" rx="25" ry="15" fill="#55aa68" transform="rotate(-25 246 260)"/>
+          <ellipse cx="199" cy="265" rx="22" ry="32" fill="#83cf79"/>
         </g>
       </g>
-    </g>
-  </svg>
 
+      <!-- Sapling -->
+      <g class="tree-stage">
+        <path d="M200 390 Q194 320 200 210" stroke="url(#trunk)" stroke-width="20" fill="none" stroke-linecap="round"/>
+        <path d="M198 320 Q145 276 120 242 M199 292 Q252 245 279 216 M199 350 Q156 324 135 301" stroke="#805638" stroke-width="9" fill="none" stroke-linecap="round"/>
+        <g class="leaves">
+          <circle cx="124" cy="238" r="38" fill="#72c778"/>
+          <circle cx="278" cy="210" r="42" fill="#429958"/>
+          <circle cx="200" cy="195" r="49" fill="#80cd72"/>
+          <circle cx="155" cy="289" r="38" fill="#6bbd70"/>
+          <circle cx="246" cy="276" r="38" fill="#459f5e"/>
+        </g>
+      </g>
+
+      <!-- Big tree -->
+      <g class="tree-stage">
+        <path d="M200 390 Q186 310 200 150" stroke="url(#trunk)" stroke-width="27" fill="none" stroke-linecap="round"/>
+        <path d="M197 315 Q134 252 90 214 M200 285 Q275 222 313 180 M192 345 Q125 316 91 274 M201 330 Q277 291 312 251 M199 226 Q151 173 135 142" stroke="#805638" stroke-width="12" fill="none" stroke-linecap="round"/>
+        <g class="leaves">
+          <circle cx="91" cy="210" r="57" fill="#56a761"/>
+          <circle cx="313" cy="176" r="59" fill="#479855"/>
+          <circle cx="137" cy="137" r="57" fill="#75c976"/>
+          <circle cx="200" cy="125" r="68" fill="#67b96a"/>
+          <circle cx="148" cy="265" r="59" fill="#75c778"/>
+          <circle cx="259" cy="252" r="59" fill="#4ca460"/>
+          <circle cx="202" cy="200" r="77" fill="url(#leaves)"/>
+        </g>
+      </g>
+
+      <!-- Dingleberry tree -->
+      <g class="tree-stage">
+        <path d="M200 390 Q185 295 200 125" stroke="url(#trunk)" stroke-width="32" fill="none" stroke-linecap="round"/>
+        <path d="M196 320 Q126 250 72 208 M202 286 Q275 214 333 168 M195 348 Q121 309 76 270 M202 340 Q280 294 329 245 M198 219 Q139 161 119 119 M201 202 Q262 143 281 97" stroke="#805638" stroke-width="13" fill="none" stroke-linecap="round"/>
+        <g class="leaves">
+          <circle cx="75" cy="200" r="65" fill="#4d9a59"/>
+          <circle cx="329" cy="168" r="68" fill="#398e50"/>
+          <circle cx="120" cy="116" r="65" fill="#76c978"/>
+          <circle cx="280" cy="95" r="65" fill="#54a961"/>
+          <circle cx="200" cy="116" r="77" fill="#65b96b"/>
+          <circle cx="140" cy="256" r="67" fill="#78c978"/>
+          <circle cx="263" cy="252" r="68" fill="#4da35f"/>
+          <circle cx="202" cy="202" r="82" fill="url(#leaves)"/>
+          <g fill="#8d51b8" stroke="#6c3a91" stroke-width="2">
+            <circle cx="110" cy="195" r="10"/>
+            <circle cx="145" cy="132" r="10"/>
+            <circle cx="195" cy="107" r="10"/>
+            <circle cx="240" cy="125" r="10"/>
+            <circle cx="294" cy="180" r="10"/>
+            <circle cx="255" cy="236" r="10"/>
+            <circle cx="177" cy="252" r="10"/>
+            <circle cx="218" cy="290" r="10"/>
+            <circle cx="137" cy="278" r="10"/>
+          </g>
+        </g>
+      </g>
+
+      <!-- Ancient tree -->
+      <g class="tree-stage">
+        <path d="M200 390 Q181 285 200 95" stroke="url(#trunk)" stroke-width="37" fill="none" stroke-linecap="round"/>
+        <path d="M195 321 Q119 246 55 189 M203 281 Q284 196 348 148 M195 352 Q116 302 56 260 M205 342 Q288 284 347 229 M197 207 Q126 134 105 83 M203 189 Q276 119 298 65" stroke="#805638" stroke-width="15" fill="none" stroke-linecap="round"/>
+        <g class="leaves">
+          <circle cx="55" cy="185" r="73" fill="#429650"/>
+          <circle cx="350" cy="145" r="76" fill="#368a4c"/>
+          <circle cx="104" cy="83" r="73" fill="#83d17b"/>
+          <circle cx="298" cy="65" r="73" fill="#55aa60"/>
+          <circle cx="200" cy="90" r="91" fill="#6ec273"/>
+          <circle cx="128" cy="250" r="74" fill="#79cb79"/>
+          <circle cx="275" cy="240" r="77" fill="#459b57"/>
+          <circle cx="200" cy="185" r="94" fill="url(#leaves)"/>
+          <g fill="#a16dcc" stroke="#75479b" stroke-width="2">
+            <circle cx="83" cy="179" r="12"/>
+            <circle cx="122" cy="94" r="12"/>
+            <circle cx="183" cy="65" r="12"/>
+            <circle cx="249" cy="85" r="12"/>
+            <circle cx="319" cy="142" r="12"/>
+            <circle cx="280" cy="221" r="12"/>
+            <circle cx="163" cy="259" r="12"/>
+            <circle cx="221" cy="295" r="12"/>
+            <circle cx="110" cy="275" r="12"/>
+            <circle cx="220" cy="170" r="12"/>
+          </g>
+          <g fill="#fff3a6">
+            <circle cx="83" cy="179" r="3"/>
+            <circle cx="122" cy="94" r="3"/>
+            <circle cx="183" cy="65" r="3"/>
+            <circle cx="249" cy="85" r="3"/>
+            <circle cx="319" cy="142" r="3"/>
+            <circle cx="280" cy="221" r="3"/>
+          </g>
+        </g>
+      </g>
+    </svg>
+  </button>
+
+  <div class="tree-label">
+    <div id="treeName">Little Sprout</div>
+    <small id="treeDescription">One click at a time!</small>
   </div>
 
-  <div class="scene-bottom">
-    <div>
-      <div class="tree-name" id="treeStageName">Tiny Sprout</div>
-      <div class="tree-sub" id="treeStageDescription">
-        Every great tree starts somewhere.
-      </div>
-    </div>
-    <div class="save-note">Progress saves on this device ✓</div>
+  <div id="encounter">
+    <div style="font-size:10px;color:#a47c31;font-weight:bold;letter-spacing:2px">RARE ANIMAL!</div>
+    <div class="animal" id="animalEmoji">🦊</div>
+    <h3 id="animalName">Glimmer Fox</h3>
+    <p>CLICK THIS ANIMAL 100 TIMES IN 10 SECONDS TO CATCH IT!</p>
+    <div class="bar"><div id="catchFill"></div></div>
+    <p id="catchCount">0 / 100 clicks</p>
+    <p id="timer">10 seconds left</p>
+    <button class="catch-button" id="catchButton">CLICK TO CATCH!</button>
   </div>
+
+  <div id="floatLayer"></div>
 </section>
 
 <aside class="side">
 
-<section class="side-card">
-  <h3>Help your tree grow</h3>
-  <p class="sub">
-    Give your sapling a little care. Every action adds growth points!
-  </p>
+  <section class="panel">
+    <h3>🫐 Your Dingleberries</h3>
+    <p class="muted">Every click earns Dingleberries. Buy upgrades to earn more!</p>
 
-  <div class="progress-top">
-    <span>Tree growth</span>
-    <span id="progressLabel">0 / 100</span>
-  </div>
+    <div class="power-grid">
+      <div class="power">
+        <small>Dingleberries per click</small>
+        <strong id="clickPower">1</strong>
+      </div>
+      <div class="power">
+        <small>Dingleberries per second</small>
+        <strong id="autoPower">0</strong>
+      </div>
+    </div>
 
-  <div class="progress-track" id="progressBar">
-    <div class="progress-fill" id="progressFill"></div>
-  </div>
+    <button class="click-button" id="mainClick">🫐 CLICK FOR DINGLEBERRIES 🫐</button>
+    <p class="muted" style="text-align:center">Or click the big tree!</p>
+  </section>
 
-  <div class="next-hint" id="nextHint">
-    Next up: Young Sapling at 25 growth
-  </div>
+  <section class="panel">
+    <h3>🏪 The Dingle Shop</h3>
+    <p class="muted">Spend Dingleberries on upgrades, pets, and treehouse additions.</p>
 
-  <div style="height:17px"></div>
+    <div class="tabs">
+      <button class="tab active" data-tab="cursors">🖱️ Cursors</button>
+      <button class="tab" data-tab="houses">🏡 Treehouse</button>
+      <button class="tab" data-tab="pets">🐾 Pets</button>
+    </div>
 
-  <div class="actions">
-    <button class="action" id="waterBtn">
-      <span class="emoji">💧</span>
-      <strong>Water it</strong>
-      <small>+10 growth</small>
-    </button>
+    <div id="store"></div>
+  </section>
 
-    <button class="action" id="sunBtn">
-      <span class="emoji">☀️</span>
-      <strong>Give sunlight</strong>
-      <small>+8 growth</small>
-    </button>
-
-    <button class="action wide" id="compostBtn">
-      <span class="emoji">🍂</span>
-      <span>
-        <strong>Add magic compost</strong>
-        <small>+15 growth · the good stuff</small>
-      </span>
-    </button>
-  </div>
-
-  <div class="message" id="message">
-    Your sapling is waiting for its first splash of water. 🌱
-  </div>
-</section>
-
-<section class="side-card">
-  <h3>Garden journal 📖</h3>
-  <p class="sub">A little record of your tree's journey.</p>
-
-  <div class="journal-row">
-    <span>🌱 Current stage</span>
-    <span id="journalStage">Sprout</span>
-  </div>
-
-  <div class="journal-row">
-    <span>🫐 Berries collected</span>
-    <span id="journalBerries">0</span>
-  </div>
-
-  <div class="journal-row">
-    <span>🌿 Care actions</span>
-    <span id="journalActions">0</span>
-  </div>
-
-  <div style="display:flex;justify-content:flex-end;margin-top:12px">
-    <button class="reset" id="resetBtn">Reset garden</button>
-  </div>
-</section>
-
+  <section class="panel">
+    <h3>🐾 Your Animal Collection</h3>
+    <p class="muted">Your pets automatically generate Dingleberries every second!</p>
+    <div class="collection" id="collection">
+      <div class="empty">No pets yet!</div>
+    </div>
+    <p class="muted" id="petCount">0 pets</p>
+    <button class="sound-button" id="resetButton">Reset game</button>
+  </section>
 </aside>
+
 </main>
 
-<div class="footer">
-  Made for tiny gardeners with big imaginations 🍃
-</div>
+<footer>
+  DINGLEBERRY TREE · CLICK. COLLECT. GROW. 🌳
+</footer>
 
-</div>
+<div id="toast"></div>
 
 <script>
 (() => {
+"use strict";
 
-  const KEY = 'dingleberry-tree-prototype-v1';
+// --------------------------------
+// GAME SETTINGS
+// --------------------------------
 
-  const stages = [
-    {
-      name: 'Sprout',
-      title: 'Tiny Sprout',
-      description: 'Every great tree starts somewhere.',
-      at: 0
-    },
-    {
-      name: 'Young Sapling',
-      title: 'Growing Up!',
-      description: 'A few more leaves are popping out.',
-      at: 25
-    },
-    {
-      name: 'Leafy Tree',
-      title: 'Look at those leaves!',
-      description: 'Your tree is getting strong and leafy.',
-      at: 50
-    },
-    {
-      name: 'Dingleberry Tree',
-      title: 'The Dingleberry Tree!',
-      description: 'Purple berries! You did it!',
-      at: 75
-    }
-  ];
+const SAVE_KEY = "dingleberry-clicker-v2";
 
-  let state = {
-    growth: 0,
-    berries: 0,
-    actions: 0,
-    stage: 0
-  };
+const CATCH_GOAL = 100;      // 100 clicks
+const CATCH_SECONDS = 10;    // Within 10 seconds
+
+const milestones = [
+  100, 250, 500, 850, 1300,
+  1900, 2600, 3500, 4600, 6000
+];
+
+// --------------------------------
+// STORE ITEMS
+// --------------------------------
+
+const cursors = [
+  {
+    id:"twig",
+    icon:"🪵",
+    name:"Twig Cursor",
+    desc:"A little wooden cursor.",
+    effect:"2x click power",
+    cost:30,
+    mult:2
+  },
+  {
+    id:"leaf",
+    icon:"🍃",
+    name:"Leaf Cursor",
+    desc:"An enchanted leaf pointer.",
+    effect:"2x click power",
+    cost:180,
+    mult:2
+  },
+  {
+    id:"gold",
+    icon:"✨",
+    name:"Golden Cursor",
+    desc:"A shiny golden pointer.",
+    effect:"3x click power",
+    cost:1100,
+    mult:3
+  },
+  {
+    id:"star",
+    icon:"🌟",
+    name:"Star Cursor",
+    desc:"A magical cosmic pointer.",
+    effect:"5x click power",
+    cost:8000,
+    mult:5
+  },
+  {
+    id:"diamond",
+    icon:"💎",
+    name:"Diamond Cursor",
+    desc:"The ultimate cursor.",
+    effect:"10x click power",
+    cost:50000,
+    mult:10
+  }
+];
+
+const houses = [
+  {
+    id:"birdhouse",
+    icon:"🐦",
+    name:"Birdhouse",
+    desc:"A cozy bird home.",
+    effect:"1.25x all income",
+    cost:120,
+    mult:1.25
+  },
+  {
+    id:"porch",
+    icon:"🪜",
+    name:"Treehouse Porch",
+    desc:"A bigger treehouse.",
+    effect:"1.5x all income",
+    cost:700,
+    mult:1.5
+  },
+  {
+    id:"greenhouse",
+    icon:"🪴",
+    name:"Berry Greenhouse",
+    desc:"Grow stronger berries.",
+    effect:"2x all income",
+    cost:3500,
+    mult:2
+  },
+  {
+    id:"skydeck",
+    icon:"🔭",
+    name:"Sky Deck",
+    desc:"A magical lookout.",
+    effect:"2.5x all income",
+    cost:16000,
+    mult:2.5
+  },
+  {
+    id:"tower",
+    icon:"🏰",
+    name:"Berry Tower",
+    desc:"A giant treehouse addition.",
+    effect:"3x all income",
+    cost:80000,
+    mult:3
+  }
+];
+
+const pets = [
+  {
+    id:"squirrel",
+    icon:"🐿️",
+    name:"Squirrel",
+    desc:"A tiny berry collector.",
+    effect:"+1 per second",
+    cost:55,
+    cps:1
+  },
+  {
+    id:"bird",
+    icon:"🐦",
+    name:"Bluebird",
+    desc:"A cheerful clicking bird.",
+    effect:"+4 per second",
+    cost:260,
+    cps:4
+  },
+  {
+    id:"bunny",
+    icon:"🐰",
+    name:"Bunny",
+    desc:"Hops around collecting berries.",
+    effect:"+15 per second",
+    cost:1250,
+    cps:15
+  },
+  {
+    id:"fox",
+    icon:"🦊",
+    name:"Fox",
+    desc:"A very clever berry collector.",
+    effect:"+60 per second",
+    cost:6500,
+    cps:60
+  },
+  {
+    id:"owl",
+    icon:"🦉",
+    name:"Owl",
+    desc:"Works the night shift.",
+    effect:"+220 per second",
+    cost:28000,
+    cps:220
+  },
+  {
+    id:"turtle",
+    icon:"🐢",
+    name:"Turtle",
+    desc:"Slow and steady berry collecting.",
+    effect:"+800 per second",
+    cost:125000,
+    cps:800
+  }
+];
+
+const rareAnimals = [
+  {
+    emoji:"🦊",
+    name:"Glimmer Fox",
+    cps:35,
+    weight:42
+  },
+  {
+    emoji:"🦉",
+    name:"Moon Owl",
+    cps:75,
+    weight:30
+  },
+  {
+    emoji:"🦌",
+    name:"Crystal Fawn",
+    cps:140,
+    weight:20
+  },
+  {
+    emoji:"🐉",
+    name:"Dingle Dragon",
+    cps:350,
+    weight:8
+  }
+];
+
+// --------------------------------
+// GAME DATA
+// --------------------------------
+
+const defaults = () => ({
+  berries:0,
+  lifetime:0,
+  manualClicks:0,
+  cursorMult:1,
+  globalMult:1,
+  ownedCursors:[],
+  ownedHouses:[],
+  pets:{},
+  rarePets:[],
+  milestoneIndex:0,
+  lastEncounterAt:0
+});
+
+let state = defaults();
+
+try {
+  const saved = JSON.parse(localStorage.getItem(SAVE_KEY) || "null");
+
+  if(saved && typeof saved === "object") {
+    state = {
+      ...defaults(),
+      ...saved,
+      pets:saved.pets || {},
+      ownedCursors:saved.ownedCursors || [],
+      ownedHouses:saved.ownedHouses || [],
+      rarePets:saved.rarePets || []
+    };
+  }
+} catch(error) {
+  console.log("Save could not load.");
+}
+
+let activeTab = "cursors";
+let encounter = null;
+let toastTimer;
+
+// --------------------------------
+// SOUND SYSTEM
+// --------------------------------
+
+let audio = null;
+let soundOn = true;
+
+try {
+  soundOn = localStorage.getItem("dingleberry-sound") !== "off";
+} catch(error) {}
+
+function playSound(type) {
+  if(!soundOn) return;
 
   try {
-    const saved = JSON.parse(localStorage.getItem(KEY) || 'null');
+    const AudioContext =
+      window.AudioContext || window.webkitAudioContext;
 
-    if (saved && Number.isFinite(saved.growth)) {
-      state = { ...state, ...saved };
-    }
-  } catch (_) {}
+    if(!AudioContext) return;
 
-  const $ = id => document.getElementById(id);
+    if(!audio) audio = new AudioContext();
 
-  const clamp = n => Math.max(0, Math.min(100, n));
+    if(audio.state === "suspended") audio.resume();
 
-  function getStage(growth) {
-    if (growth >= 75) return 3;
-    if (growth >= 50) return 2;
-    if (growth >= 25) return 1;
-    return 0;
-  }
-
-  function render(message) {
-    state.growth = clamp(state.growth);
-    state.stage = getStage(state.growth);
-
-    const stage = stages[state.stage];
-
-    $('growthCount').textContent = state.growth;
-    $('berryCount').textContent = state.berries;
-
-    $('progressLabel').textContent = `${state.growth} / 100`;
-    $('progressFill').style.width = `${state.growth}%`;
-
-    $('progressBar').setAttribute(
-      'aria-valuenow',
-      state.growth
-    );
-
-    $('levelPill').textContent =
-      `Stage ${state.stage + 1} · ${stage.name}`;
-
-    $('treeStageName').textContent = stage.title;
-    $('treeStageDescription').textContent = stage.description;
-
-    $('journalStage').textContent = stage.name;
-    $('journalBerries').textContent = state.berries;
-    $('journalActions').textContent = state.actions;
-
-    document.querySelectorAll('.tree-stage').forEach((el, i) => {
-      el.classList.toggle('active', i === state.stage);
-    });
-
-    const next = stages[state.stage + 1];
-
-    $('nextHint').textContent = next
-      ? `Next up: ${next.name} at ${next.at} growth`
-      : 'Your tree is fully grown! You are a tree-growing legend.';
-
-    $('message').textContent = message ||
-      (state.growth >= 100
-        ? 'Your Dingleberry Tree is fully grown! Keep caring for your garden. 🫐'
-        : 'Your sapling is waiting for its next bit of care. 🌱');
-
-    ['waterBtn', 'sunBtn', 'compostBtn'].forEach(id => {
-      $(id).disabled = state.growth >= 100;
-      $(id).style.opacity = state.growth >= 100 ? '.55' : '1';
-    });
-
-    try {
-      localStorage.setItem(KEY, JSON.stringify(state));
-    } catch (_) {}
-  }
-
-  function care(amount, label) {
-    if (state.growth >= 100) return;
-
-    const oldStage = state.stage;
-
-    state.growth = clamp(state.growth + amount);
-    state.actions += 1;
-
-    let msg =
-      `${label} Nice! Your tree gained ${amount} growth. 🌿`;
-
-    if (getStage(state.growth) > oldStage) {
-      const newStage = stages[getStage(state.growth)];
-
-      msg =
-        `LEVEL UP! Your tree became a ${newStage.name.toLowerCase()}! ` +
-        `${newStage.at >= 75 ? '🫐' : '🎉'}`;
-    }
-
-    if (state.growth >= 75 && oldStage < 3) {
-      state.berries += 3;
-    }
-
-    if (state.growth === 100 && oldStage === 3) {
-      state.berries += 1;
-      msg = 'MAXIMUM GROWTH! Your Dingleberry Tree is complete! 🫐🌳';
-    }
-
-    render(msg);
-
-    const wrap = $('treeWrap');
-
-    wrap.classList.remove('bounce');
-    void wrap.offsetWidth;
-    wrap.classList.add('bounce');
-  }
-
-  $('waterBtn').addEventListener('click', () => {
-    care(10, 'Splash!');
-  });
-
-  $('sunBtn').addEventListener('click', () => {
-    care(8, 'Soak up those rays!');
-  });
-
-  $('compostBtn').addEventListener('click', () => {
-    care(15, 'Nutrient boost!');
-  });
-
-  $('resetBtn').addEventListener('click', () => {
-    if (!confirm('Start a brand-new garden? This resets your saved tree.')) {
-      return;
-    }
-
-    state = {
-      growth: 0,
-      berries: 0,
-      actions: 0,
-      stage: 0
+    const sounds = {
+      click:[[520,.06,"triangle",.035]],
+      auto:[[330,.07,"sine",.012]],
+      buy:[
+        [523,.10,"sine",.045],
+        [659,.12,"sine",.045],
+        [784,.16,"sine",.05]
+      ],
+      rare:[
+        [392,.15,"triangle",.05],
+        [523,.15,"triangle",.05],
+        [659,.18,"triangle",.055],
+        [784,.30,"sine",.06]
+      ],
+      catch:[
+        [659,.10,"sine",.045],
+        [784,.12,"sine",.045],
+        [988,.22,"sine",.05]
+      ],
+      miss:[
+        [440,.13,"triangle",.035],
+        [330,.20,"triangle",.035]
+      ]
     };
 
-    render('A fresh little sapling! Your next adventure starts now. 🌱');
+    (sounds[type] || sounds.click).forEach((note,i) => {
+      const [frequency,duration,wave,volume] = note;
+      const start = audio.currentTime + i * .11;
+
+      const oscillator = audio.createOscillator();
+      const gain = audio.createGain();
+
+      oscillator.type = wave;
+      oscillator.frequency.setValueAtTime(frequency,start);
+
+      gain.gain.setValueAtTime(.0001,start);
+      gain.gain.exponentialRampToValueAtTime(volume,start+.01);
+      gain.gain.exponentialRampToValueAtTime(.0001,start+duration);
+
+      oscillator.connect(gain);
+      gain.connect(audio.destination);
+
+      oscillator.start(start);
+      oscillator.stop(start+duration+.02);
+    });
+
+  } catch(error) {
+    // The game works even if sound is unavailable.
+  }
+}
+
+const $ = id => document.getElementById(id);
+
+$("soundToggle").onclick = () => {
+  soundOn = !soundOn;
+
+  try {
+    localStorage.setItem(
+      "dingleberry-sound",
+      soundOn ? "on" : "off"
+    );
+  } catch(error) {}
+
+  $("soundToggle").textContent =
+    soundOn ? "🔊 Sound ON" : "🔇 Sound OFF";
+
+  if(soundOn) playSound("buy");
+};
+
+$("soundToggle").textContent =
+  soundOn ? "🔊 Sound ON" : "🔇 Sound OFF";
+
+// --------------------------------
+// GAME CALCULATIONS
+// --------------------------------
+
+const fmt = number =>
+  Math.floor(number).toLocaleString("en-US");
+
+const short = number => {
+  if(number < 1000000) return fmt(number);
+  return (number / 1000000).toFixed(2) + "M";
+};
+
+function clickPower() {
+  return Math.max(
+    1,
+    Math.floor(state.cursorMult * state.globalMult)
+  );
+}
+
+function petBaseCps() {
+  let total = 0;
+
+  pets.forEach(pet => {
+    total += (state.pets[pet.id] || 0) * pet.cps;
   });
 
+  state.rarePets.forEach(pet => {
+    total += pet.cps;
+  });
+
+  return total;
+}
+
+function autoPower() {
+  return petBaseCps() * state.globalMult;
+}
+
+function treeStage() {
+  if(state.lifetime >= 5000) return 4;
+  if(state.lifetime >= 1500) return 3;
+  if(state.lifetime >= 400) return 2;
+  if(state.lifetime >= 100) return 1;
+  return 0;
+}
+
+const stages = [
+  ["Sprout","Little Sprout","One click at a time!"],
+  ["Sapling","Young Sapling","Your tree is growing!"],
+  ["Leafy Tree","Leafy Tree","Look at those branches!"],
+  ["Dingleberry","Dingleberry Tree","Your first purple berries!"],
+  ["Ancient","Ancient Dingleberry Tree","A legendary tree!"]
+];
+
+function earn(amount) {
+  if(amount <= 0 || !Number.isFinite(amount)) return;
+
+  state.berries += amount;
+  state.lifetime += amount;
+}
+
+function save() {
+  try {
+    localStorage.setItem(SAVE_KEY,JSON.stringify(state));
+  } catch(error) {}
+}
+
+function toast(message) {
+  $("toast").textContent = message;
+  $("toast").classList.add("show");
+
+  clearTimeout(toastTimer);
+
+  toastTimer = setTimeout(() => {
+    $("toast").classList.remove("show");
+  },2300);
+}
+
+// --------------------------------
+// DISPLAY
+// --------------------------------
+
+function render() {
+  $("berries").textContent = short(state.berries);
+  $("clicks").textContent = fmt(state.manualClicks);
+
+  $("clickPower").textContent =
+    short(clickPower()) + " 🫐";
+
+  $("autoPower").textContent =
+    short(autoPower()) + " / sec";
+
+  const stage = treeStage();
+
+  $("treeName").textContent = stages[stage][1];
+  $("treeDescription").textContent = stages[stage][2];
+
+  document.querySelectorAll(".tree-stage").forEach((element,index) => {
+    element.classList.toggle("active",index === stage);
+  });
+
+  const totalPets =
+    Object.values(state.pets).reduce((a,b) => a+b,0) +
+    state.rarePets.length;
+
+  $("petCount").textContent = totalPets + " pets";
+
+  renderCollection();
+  renderStore();
+  save();
+}
+
+function renderCollection() {
+  const list = [];
+
+  pets.forEach(pet => {
+    const count = state.pets[pet.id] || 0;
+
+    if(count) {
+      list.push(
+        `<span class="pet-chip">${pet.icon} ${pet.name} ×${count}</span>`
+      );
+    }
+  });
+
+  state.rarePets.forEach(pet => {
+    list.push(
+      `<span class="pet-chip">${pet.emoji} ${pet.name}</span>`
+    );
+  });
+
+  $("collection").innerHTML =
+    list.length
+      ? list.join("")
+      : '<div class="empty">No pets yet. Visit the store!</div>';
+}
+
+// --------------------------------
+// STORE
+// --------------------------------
+
+function petCost(pet) {
+  const count = state.pets[pet.id] || 0;
+
+  return Math.floor(pet.cost * Math.pow(1.22,count));
+}
+
+function renderStore() {
+  let items = [];
+
+  if(activeTab === "cursors") items = cursors;
+  if(activeTab === "houses") items = houses;
+  if(activeTab === "pets") items = pets;
+
+  $("store").innerHTML = items.map(item => {
+    let owned = false;
+    let price = item.cost;
+    let action = "BUY";
+
+    if(activeTab === "cursors") {
+      owned = state.ownedCursors.includes(item.id);
+    }
+
+    if(activeTab === "houses") {
+      owned = state.ownedHouses.includes(item.id);
+      action = "BUILD";
+    }
+
+    if(activeTab === "pets") {
+      price = petCost(item);
+      action = "ADOPT";
+    }
+
+    const count =
+      activeTab === "pets"
+        ? state.pets[item.id] || 0
+        : 0;
+
+    const disabled = owned || state.berries < price;
+
+    return `
+      <div class="shop-item">
+        <div class="item-icon">${item.icon}</div>
+
+        <div>
+          <div class="item-name">${item.name} ${count ? "×"+count : ""}</div>
+          <div class="item-desc">${item.desc}</div>
+          <div class="owned">
+            ${owned ? "✓ Purchased" : item.effect}
+          </div>
+        </div>
+
+        <button
+          class="buy"
+          data-buy="${item.id}"
+          ${disabled ? "disabled" : ""}
+        >
+          ${owned ? "OWNED" : action}
+          <small>🫐 ${fmt(price)}</small>
+        </button>
+      </div>
+    `;
+  }).join("");
+}
+
+document.querySelectorAll(".tab").forEach(button => {
+  button.onclick = () => {
+    activeTab = button.dataset.tab;
+
+    document.querySelectorAll(".tab").forEach(tab => {
+      tab.classList.toggle("active",tab === button);
+    });
+
+    renderStore();
+  };
+});
+
+$("store").onclick = event => {
+  const button = event.target.closest("[data-buy]");
+
+  if(!button) return;
+
+  const id = button.dataset.buy;
+
+  if(activeTab === "cursors") {
+    const item = cursors.find(x => x.id === id);
+
+    if(!item ||
+       state.ownedCursors.includes(id) ||
+       state.berries < item.cost) return;
+
+    state.berries -= item.cost;
+    state.ownedCursors.push(id);
+    state.cursorMult *= item.mult;
+
+    toast(item.name + " purchased! Click power increased!");
+  }
+
+  if(activeTab === "houses") {
+    const item = houses.find(x => x.id === id);
+
+    if(!item ||
+       state.ownedHouses.includes(id) ||
+       state.berries < item.cost) return;
+
+    state.berries -= item.cost;
+    state.ownedHouses.push(id);
+    state.globalMult *= item.mult;
+
+    toast(item.name + " built! All income increased!");
+  }
+
+  if(activeTab === "pets") {
+    const item = pets.find(x => x.id === id);
+    if(!item) return;
+
+    const cost = petCost(item);
+
+    if(state.berries < cost) return;
+
+    state.berries -= cost;
+    state.pets[id] = (state.pets[id] || 0) + 1;
+
+    toast(item.name + " adopted! +" + item.cps + " per second!");
+  }
+
+  playSound("buy");
   render();
+};
+
+// --------------------------------
+// CLICKING
+// --------------------------------
+
+function floatingNumber(amount,event) {
+  const element = document.createElement("div");
+
+  element.className = "float";
+  element.textContent = "+" + fmt(amount) + " 🫐";
+
+  const rect = $("scene").getBoundingClientRect();
+
+  const x = event && event.clientX
+    ? event.clientX - rect.left
+    : rect.width / 2;
+
+  const y = event && event.clientY
+    ? event.clientY - rect.top
+    : rect.height / 2;
+
+  element.style.left = x + "px";
+  element.style.top = y + "px";
+
+  $("floatLayer").appendChild(element);
+
+  setTimeout(() => element.remove(),950);
+}
+
+function handleClick(event) {
+  if(encounter) return;
+
+  playSound("click");
+
+  const amount = clickPower();
+
+  earn(amount);
+  state.manualClicks++;
+
+  floatingNumber(amount,event);
+
+  checkMilestones();
+
+  render();
+}
+
+$("treeButton").onclick = handleClick;
+$("mainClick").onclick = handleClick;
+
+// --------------------------------
+// RARE ANIMAL ENCOUNTERS
+// --------------------------------
+
+let milestoneIndex = 0;
+
+function nextMilestone() {
+  if(milestoneIndex < milestones.length) {
+    return milestones[milestoneIndex];
+  }
+
+  return 6000 + (milestoneIndex - milestones.length + 1) * 1800;
+}
+
+function checkMilestones() {
+  while(state.manualClicks >= nextMilestone()) {
+    const reached = nextMilestone();
+    milestoneIndex++;
+
+    const cooldown =
+      Date.now() - (state.lastEncounterAt || 0) > 75000;
+
+    // Only a 27% chance at eligible milestones.
+    if(!encounter && cooldown && Math.random() < .27) {
+      spawnEncounter();
+
+      toast("A rare animal has appeared!");
+      break;
+    }
+  }
+
+  state.milestoneIndex = milestoneIndex;
+}
+
+function chooseAnimal() {
+  let total = rareAnimals.reduce((sum,a) => sum + a.weight,0);
+  let random = Math.random() * total;
+
+  for(const animal of rareAnimals) {
+    random -= animal.weight;
+
+    if(random <= 0) return animal;
+  }
+
+  return rareAnimals[0];
+}
+
+function spawnEncounter() {
+  playSound("rare");
+
+  const animal = chooseAnimal();
+
+  encounter = {
+    animal,
+    hits:0,
+    endsAt:Date.now() + CATCH_SECONDS * 1000
+  };
+
+  state.lastEncounterAt = Date.now();
+
+  $("animalEmoji").textContent = animal.emoji;
+  $("animalName").textContent = animal.name;
+  $("catchCount").textContent = "0 / " + CATCH_GOAL + " clicks";
+  $("timer").textContent = "10 seconds left";
+  $("catchFill").style.width = "0%";
+
+  $("encounter").classList.add("show");
+
+  save();
+}
+
+function finishEncounter(success) {
+  if(!encounter) return;
+
+  const animal = encounter.animal;
+
+  encounter = null;
+
+  $("encounter").classList.remove("show");
+
+  if(success) {
+    playSound("catch");
+
+    state.rarePets.push({
+      emoji:animal.emoji,
+      name:animal.name,
+      cps:animal.cps
+    });
+
+    toast(animal.name + " caught! +" + animal.cps + " per second!");
+  } else {
+    playSound("miss");
+
+    toast(animal.name + " escaped! Better luck next time!");
+  }
+
+  render();
+}
+
+$("catchButton").onclick = () => {
+  if(!encounter) return;
+
+  encounter.hits++;
+
+  if(encounter.hits % 5 === 0) {
+    playSound("click");
+  }
+
+  $("catchCount").textContent =
+    encounter.hits + " / " + CATCH_GOAL + " clicks";
+
+  const percent = Math.min(
+    100,
+    encounter.hits / CATCH_GOAL * 100
+  );
+
+  $("catchFill").style.width = percent + "%";
+
+  if(encounter.hits >= CATCH_GOAL) {
+    finishEncounter(true);
+  }
+};
+
+function tickEncounter() {
+  if(!encounter) return;
+
+  const left = Math.max(
+    0,
+    encounter.endsAt - Date.now()
+  );
+
+  $("timer").textContent =
+    (left / 1000).toFixed(1) + " seconds left";
+
+  if(left <= 0) {
+    finishEncounter(false);
+  }
+}
+
+// --------------------------------
+// AUTOMATIC PET CLICKS
+// --------------------------------
+
+setInterval(() => {
+  if(!encounter) {
+    const income = autoPower();
+
+    if(income > 0) {
+      earn(income);
+      playSound("auto");
+      render();
+    }
+  }
+
+  tickEncounter();
+},1000);
+
+// --------------------------------
+// RESET
+// --------------------------------
+
+$("resetButton").onclick = () => {
+  if(!confirm("Are you sure? This deletes all your progress.")) {
+    return;
+  }
+
+  state = defaults();
+  milestoneIndex = 0;
+  encounter = null;
+
+  $("encounter").classList.remove("show");
+
+  render();
+
+  toast("A fresh new tree! 🌱");
+};
+
+// --------------------------------
+// START GAME
+// --------------------------------
+
+render();
+
+setInterval(save,5000);
 
 })();
 </script>
